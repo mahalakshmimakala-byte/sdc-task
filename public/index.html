@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QIS College Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg overflow-auto"><!-- Decorative Blobs -->
+  <div class="decorative-blob w-96 h-96 bg-pink-400 -top-20 -left-20 fixed"></div>
+  <div class="decorative-blob w-80 h-80 bg-purple-500 top-1/2 -right-20 fixed"></div>
+  <div class="decorative-blob w-72 h-72 bg-fuchsia-400 -bottom-10 left-1/3 fixed"></div><!-- Navigation Bar -->
+  <nav class="glass-card sticky top-0 z-50 px-6 py-4">
+   <div class="max-w-7xl mx-auto flex items-center justify-between"><!-- Logo -->
+    <div class="flex items-center gap-3">
+     <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg">
+      <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
+      </svg>
+     </div><span id="nav-college-name" class="text-xl font-bold text-white drop-shadow-lg">QIS College</span>
+    </div><!-- Nav Links -->
+    <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('home')">Home</a> <a href="#about" class="nav-link text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('about')">About</a> <a href="#academics" class="nav-link text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('academics')">Academics</a> <a href="#placements" class="nav-link text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('placements')">Placements</a> <a href="#contact" class="nav-link text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('contact')">Contact</a>
+    </div><!-- Auth Buttons -->
+    <div class="flex items-center gap-3">
+     <div id="guest-buttons"><button onclick="openModal('signin')" class="btn-gradient text-white px-5 py-2 rounded-full font-medium text-sm shadow-lg"> Sign In </button> <button onclick="openModal('signup')" class="btn-pink text-white px-5 py-2 rounded-full font-medium text-sm shadow-lg ml-2"> Sign Up </button>
+     </div>
+     <div id="user-buttons" class="hidden flex items-center gap-3"><span id="user-name" class="text-white font-medium"></span> <button onclick="logout()" class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-full font-medium text-sm transition-all"> Logout </button>
+     </div><!-- Mobile Menu Button --> <button onclick="toggleMobileMenu()" class="md:hidden text-white ml-2" title="Toggle mobile menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-white/20 pt-4">
+    <div class="flex flex-col gap-3"><a href="#home" class="text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('home'); toggleMobileMenu();">Home</a> <a href="#about" class="text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('about'); toggleMobileMenu();">About</a> <a href="#academics" class="text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('academics'); toggleMobileMenu();">Academics</a> <a href="#placements" class="text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('placements'); toggleMobileMenu();">Placements</a> <a href="#contact" class="text-white font-medium hover:text-pink-200 transition-colors py-2" onclick="showSection('contact'); toggleMobileMenu();">Contact</a>
+    </div>
+   </div>
+  </nav><!-- Main Content -->
+  <main class="relative z-10 px-4 py-8"><!-- Home Section -->
+   <section id="home" class="section max-w-6xl mx-auto">
+    <div class="text-center mb-12 slide-in">
+     <h1 id="welcome-heading" class="text-4xl md:text-6xl font-extrabold text-white drop-shadow-lg mb-4">Welcome to QIS College</h1>
+     <p class="text-xl text-white/90 max-w-2xl mx-auto">Empowering minds, shaping futures. Join us on a journey of excellence in education.</p>
+    </div><!-- College Image & Info Card -->
+    <div class="info-card rounded-3xl p-8 md:p-12 shadow-2xl max-w-4xl mx-auto slide-in" style="animation-delay: 0.2s;">
+     <div class="flex flex-col md:flex-row items-center gap-8"><!-- College Logo/Image -->
+      <div class="floating">
+       <div class="relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-400 to-pink-400 rounded-3xl pulse-ring"></div>
+        <div class="relative w-48 h-48 md:w-56 md:h-56 rounded-3xl bg-gradient-to-br from-purple-600 via-fuchsia-500 to-pink-500 flex items-center justify-center shadow-2xl overflow-hidden">
+         <div class="text-center text-white p-4">
+          <svg class="w-20 h-20 mx-auto mb-2" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z" />
+          </svg><span class="font-bold text-lg">QIS</span> <span class="block text-xs opacity-90">College of Excellence</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- College Info -->
+      <div class="flex-1 text-center md:text-left">
+       <h2 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">QIS College of Engineering &amp; Technology</h2>
+       <p class="text-gray-700 mb-4 leading-relaxed">Established with a vision to provide world-class education, QIS College stands as a beacon of academic excellence. Our state-of-the-art campus, experienced faculty, and industry partnerships ensure students receive the best education and career opportunities.</p>
+       <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+        <div class="bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full"><span class="text-purple-700 font-semibold">🎓 NAAC Accredited</span>
+        </div>
+        <div class="bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full"><span class="text-purple-700 font-semibold">🏆 Top Rankings</span>
+        </div>
+        <div class="bg-gradient-to-r from-purple-100 to-pink-100 px-4 py-2 rounded-full"><span class="text-purple-700 font-semibold">💼 100% Placement</span>
+        </div>
+        <img 
+    src="clg image.png"
+    alt="College Campus"
+    class="mx-auto rounded-xl shadow-lg w-full max-w-3xl h-auto"
+  >
+       </div>
+      </div>
+     </div>
+    </div><!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 max-w-4xl mx-auto">
+     <div class="glass-card rounded-2xl p-6 text-center slide-in" style="animation-delay: 0.3s;">
+      <div class="text-4xl font-bold text-white mb-2">
+       5000+
+      </div>
+      <div class="text-white/80 text-sm">
+       Students
+      </div>
+     </div>
+     <div class="glass-card rounded-2xl p-6 text-center slide-in" style="animation-delay: 0.4s;">
+      <div class="text-4xl font-bold text-white mb-2">
+       200+
+      </div>
+      <div class="text-white/80 text-sm">
+       Faculty
+      </div>
+     </div>
+     <div class="glass-card rounded-2xl p-6 text-center slide-in" style="animation-delay: 0.5s;">
+      <div class="text-4xl font-bold text-white mb-2">
+       50+
+      </div>
+      <div class="text-white/80 text-sm">
+       Courses
+      </div>
+     </div>
+     <div class="glass-card rounded-2xl p-6 text-center slide-in" style="animation-delay: 0.6s;">
+      <div class="text-4xl font-bold text-white mb-2">
+       95%
+      </div>
+      <div class="text-white/80 text-sm">
+       Placement Rate
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="section hidden max-w-4xl mx-auto">
+    <div class="info-card rounded-3xl p-8 md:p-12 shadow-2xl slide-in">
+     <h2 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-6 text-center">About Us</h2>
+     <div class="space-y-6 text-gray-700">
+      <p class="leading-relaxed">QIS College of Engineering &amp; Technology was established with the vision to create a center of excellence in technical education. Located in a serene campus, our institution provides the perfect environment for learning and growth.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl">
+        <h3 class="font-bold text-purple-700 mb-2">🎯 Our Mission</h3>
+        <p class="text-sm">To impart quality education and develop skilled professionals who contribute to society and the nation's progress.</p>
+       </div>
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl">
+        <h3 class="font-bold text-purple-700 mb-2">👁️ Our Vision</h3>
+        <p class="text-sm">To be a globally recognized institution for excellence in education, research, and innovation.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Academics Section -->
+   <section id="academics" class="section hidden max-w-4xl mx-auto">
+    <div class="info-card rounded-3xl p-8 md:p-12 shadow-2xl slide-in">
+     <h2 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-6 text-center">Academics</h2>
+     <div class="grid md:grid-cols-3 gap-4">
+      <div class="bg-gradient-to-br from-purple-500 to-pink-500 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform cursor-pointer">
+       <div class="text-4xl mb-3">
+        💻
+       </div>
+       <h3 class="font-bold mb-2">Computer Science</h3>
+       <p class="text-sm opacity-90">B.Tech, M.Tech</p>
+      </div>
+      <div class="bg-gradient-to-br from-fuchsia-500 to-purple-500 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform cursor-pointer">
+       <div class="text-4xl mb-3">
+        ⚡
+       </div>
+       <h3 class="font-bold mb-2">Electrical Engineering</h3>
+       <p class="text-sm opacity-90">B.Tech, M.Tech</p>
+      </div>
+      <div class="bg-gradient-to-br from-pink-500 to-fuchsia-500 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform cursor-pointer">
+       <div class="text-4xl mb-3">
+        ⚙️
+       </div>
+       <h3 class="font-bold mb-2">Mechanical Engineering</h3>
+       <p class="text-sm opacity-90">B.Tech, M.Tech</p>
+      </div>
+      <div class="bg-gradient-to-br from-violet-500 to-purple-500 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform cursor-pointer">
+       <div class="text-4xl mb-3">
+        🏗️
+       </div>
+       <h3 class="font-bold mb-2">Civil Engineering</h3>
+       <p class="text-sm opacity-90">B.Tech, M.Tech</p>
+      </div>
+      <div class="bg-gradient-to-br from-purple-500 to-indigo-500 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform cursor-pointer">
+       <div class="text-4xl mb-3">
+        📡
+       </div>
+       <h3 class="font-bold mb-2">Electronics &amp; Comm.</h3>
+       <p class="text-sm opacity-90">B.Tech, M.Tech</p>
+      </div>
+      <div class="bg-gradient-to-br from-pink-500 to-rose-500 p-6 rounded-2xl text-white text-center hover:scale-105 transition-transform cursor-pointer">
+       <div class="text-4xl mb-3">
+        📊
+       </div>
+       <h3 class="font-bold mb-2">MBA</h3>
+       <p class="text-sm opacity-90">Management Studies</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Placements Section -->
+   <section id="placements" class="section hidden max-w-4xl mx-auto">
+    <div class="info-card rounded-3xl p-8 md:p-12 shadow-2xl slide-in">
+     <h2 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-6 text-center">Placements</h2>
+     <div class="text-center mb-8">
+      <p class="text-gray-700 mb-4">Our students are placed in top companies worldwide with excellent packages.</p>
+      <div class="flex justify-center gap-8 flex-wrap">
+       <div class="text-center">
+        <div class="text-3xl font-bold text-purple-600">
+         ₹45 LPA
+        </div>
+        <div class="text-sm text-gray-600">
+         Highest Package
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl font-bold text-pink-600">
+         ₹8 LPA
+        </div>
+        <div class="text-sm text-gray-600">
+         Average Package
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-3xl font-bold text-fuchsia-600">
+         150+
+        </div>
+        <div class="text-sm text-gray-600">
+         Recruiters
+        </div>
+       </div>
+      </div>
+     </div>
+     <h3 class="font-bold text-gray-800 mb-6 text-center">Our Top Recruiters</h3>
+     <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl border-l-4 border-blue-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">💼</span>
+        <div>
+         <h4 class="font-bold text-blue-900 mb-2">Microsoft</h4>
+         <p class="text-sm text-gray-700">Package: ₹35-40 LPA | Roles: Software Developer, Cloud Engineer, Data Scientist</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-2xl border-l-4 border-red-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">🔍</span>
+        <div>
+         <h4 class="font-bold text-red-900 mb-2">Google</h4>
+         <p class="text-sm text-gray-700">Package: ₹40-45 LPA | Roles: Software Engineer, ML Engineer, Product Manager</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-2xl border-l-4 border-orange-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">📦</span>
+        <div>
+         <h4 class="font-bold text-orange-900 mb-2">Amazon</h4>
+         <p class="text-sm text-gray-700">Package: ₹38-42 LPA | Roles: SDE, DevOps Engineer, Data Engineer</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-2xl border-l-4 border-teal-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">🏢</span>
+        <div>
+         <h4 class="font-bold text-teal-900 mb-2">TCS</h4>
+         <p class="text-sm text-gray-700">Package: ₹6-8 LPA | Roles: Associate Software Engineer, Systems Engineer, Consultant</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl border-l-4 border-purple-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">⚙️</span>
+        <div>
+         <h4 class="font-bold text-purple-900 mb-2">Infosys</h4>
+         <p class="text-sm text-gray-700">Package: ₹5.5-7.5 LPA | Roles: Power Programmer, Systems Engineer, Java Developer</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-2xl border-l-4 border-indigo-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">🎯</span>
+        <div>
+         <h4 class="font-bold text-indigo-900 mb-2">Wipro</h4>
+         <p class="text-sm text-gray-700">Package: ₹6-8 LPA | Roles: Software Engineer, Associate Consultant, Cloud Specialist</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-2xl border-l-4 border-pink-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">🚀</span>
+        <div>
+         <h4 class="font-bold text-pink-900 mb-2">Accenture</h4>
+         <p class="text-sm text-gray-700">Package: ₹7-9 LPA | Roles: Associate Software Engineer, Full Stack Developer, Business Analyst</p>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-slate-50 to-slate-100 p-6 rounded-2xl border-l-4 border-slate-600">
+       <div class="flex items-start gap-3"><span class="text-3xl">🖥️</span>
+        <div>
+         <h4 class="font-bold text-slate-900 mb-2">IBM</h4>
+         <p class="text-sm text-gray-700">Package: ₹8-10 LPA | Roles: Software Developer, Cloud Engineer, AI/ML Specialist</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="section hidden max-w-4xl mx-auto">
+    <div class="info-card rounded-3xl p-8 md:p-12 shadow-2xl slide-in">
+     <h2 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-6 text-center">Contact Us</h2>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div>
+       <form id="contact-form" class="space-y-4"><input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:border-purple-500 transition-colors" required> <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:border-purple-500 transition-colors" required> <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:border-purple-500 transition-colors resize-none" required></textarea> <button type="submit" class="w-full btn-gradient text-white py-3 rounded-xl font-semibold">Send Message</button>
+       </form>
+       <div id="contact-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-xl text-center">
+        ✅ Message sent successfully!
+       </div>
+      </div>
+      <div class="space-y-4">
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-xl">
+        <div class="flex items-center gap-3"><span class="text-2xl">📍</span>
+         <div>
+          <div class="font-semibold text-gray-800">
+           Address
+          </div>
+          <div class="text-sm text-gray-600">
+           QIS College Campus, Main Road, City - 500001
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-xl">
+        <div class="flex items-center gap-3"><span class="text-2xl">📞</span>
+         <div>
+          <div class="font-semibold text-gray-800">
+           Phone
+          </div>
+          <div class="text-sm text-gray-600">
+           +91 98765 43210
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-xl">
+        <div class="flex items-center gap-3"><span class="text-2xl">✉️</span>
+         <div>
+          <div class="font-semibold text-gray-800">
+           Email
+          </div>
+          <div class="text-sm text-gray-600">
+           info@qiscollege.edu
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Sign In Modal -->
+  <div id="signin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+   <div class="modal-overlay absolute inset-0" onclick="closeModal('signin')"></div>
+   <div class="relative bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl slide-in"><button onclick="closeModal('signin')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" title="Close sign in modal">
+     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+     </svg></button>
+    <div class="text-center mb-6">
+     <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+      <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+      </svg>
+     </div>
+     <h3 class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Welcome Back!</h3>
+     <p class="text-gray-500 text-sm mt-1">Sign in to your account</p>
+    </div>
+    <form id="signin-form" class="space-y-4"><input type="email" id="signin-email" placeholder="Email Address" class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:border-purple-500 transition-colors" required> <input type="password" id="signin-password" placeholder="Password" class="w-full px-4 py-3 rounded-xl border border-purple-200 focus:border-purple-500 transition-colors" required>
+     <div id="signin-error" class="hidden text-red-500 text-sm text-center"></div><button type="submit" class="w-full btn-gradient text-white py-3 rounded-xl font-semibold">Sign In</button>
+    </form>
+    <p class="text-center text-gray-500 text-sm mt-4">Don't have an account? <button onclick="closeModal('signin'); openModal('signup');" class="text-purple-600 font-semibold hover:underline">Sign Up</button></p>
+   </div>
+  </div><!-- Sign Up Modal -->
+  <div id="signup-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+   <div class="modal-overlay absolute inset-0" onclick="closeModal('signup')"></div>
+   <div class="relative bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl slide-in"><button onclick="closeModal('signup')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600" title="Close sign up modal">
+     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+     </svg></button>
+    <div class="text-center mb-6">
+     <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-pink-500 to-fuchsia-500 flex items-center justify-center">
+      <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+      </svg>
+     </div>
+     <h3 class="text-2xl font-bold bg-gradient-to-r from-pink-600 to-fuchsia-600 bg-clip-text text-transparent">Create Account</h3>
+     <p class="text-gray-500 text-sm mt-1">Join our college community</p>
+    </div>
+    <form id="signup-form" class="space-y-4"><input type="text" id="signup-name" placeholder="Full Name" class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:border-pink-500 transition-colors" required> <input type="email" id="signup-email" placeholder="Email Address" class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:border-pink-500 transition-colors" required> <input type="password" id="signup-password" placeholder="Password (min 6 characters)" class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:border-pink-500 transition-colors" required minlength="6"> <input type="password" id="signup-confirm" placeholder="Confirm Password" class="w-full px-4 py-3 rounded-xl border border-pink-200 focus:border-pink-500 transition-colors" required>
+     <div id="signup-error" class="hidden text-red-500 text-sm text-center"></div><button type="submit" class="w-full btn-pink text-white py-3 rounded-xl font-semibold">Create Account</button>
+    </form>
+    <p class="text-center text-gray-500 text-sm mt-4">Already have an account? <button onclick="closeModal('signup'); openModal('signin');" class="text-pink-600 font-semibold hover:underline">Sign In</button></p>
+   </div>
+  </div>
+ 
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d4ec109e1c54732',t:'MTc3MjI2OTQ2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script> 
+<script src="script.js"></script>
+</body>
+</html>
